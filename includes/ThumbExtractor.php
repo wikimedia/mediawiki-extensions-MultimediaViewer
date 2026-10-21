@@ -427,8 +427,6 @@ class ThumbExtractor {
 
 		// Trim (including non-breaking spaces), then drop a dangling colon. For
 		// edge cases like "1859: {{legend|...}}" caption text.
-		// textContent is ?string per the DOM spec and \Dom\Node, but not \DOMNode
-		// @phan-suppress-next-line PhanCoalescingNeverNull
 		$caption = preg_replace( '/^\s+|[\s:]+$/u', '', $caption->textContent ?? '' );
 		return $caption ?: null;
 	}
