@@ -316,6 +316,7 @@
 				"mmv.ui.vue/LightboxError.vue",
 				"mmv.ui.vue/thumbnailGuessing.js",
 				"mmv.ui.vue/useFocusTrap.js",
+				"mmv.ui.vue/useSwipe.js",
 				{
 					"name": "mmv.ui.vue/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",

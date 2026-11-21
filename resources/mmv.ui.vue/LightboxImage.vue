@@ -3,6 +3,11 @@
 		ref="imageContainerRef"
 		class="mmv-lightbox-image"
 		:aria-busy="isBusy ? 'true' : 'false'"
+		@touchstart.passive="onTouchStart"
+		@touchmove.passive="onTouchMove"
+		@touchend="onTouchEnd"
+		@touchcancel="cancelSwipe"
+		@click.capture="onClickCapture"
 	>
 		<img
 			v-if="image && displayUrl && !imgHasError"
@@ -31,6 +36,7 @@
 const { defineComponent, inject, computed, ref, useTemplateRef, watch, onBeforeUnmount } = require( 'vue' );
 const { CdxProgressBar } = require( '@wikimedia/codex' );
 const { ThumbnailWidthCalculator } = require( 'mmv.common' );
+const useSwipe = require( './useSwipe.js' );
 
 /** @typedef {import('./types').ViewerState} ViewerState */
 
@@ -51,6 +57,16 @@ module.exports = exports = defineComponent( {
 		/** @type {ViewerState} */
 		const state = inject( 'state' );
 		const showError = inject( 'showError' );
+		const nextImage = inject( 'nextImage' );
+		const prevImage = inject( 'prevImage' );
+		const swipe = useSwipe( ( direction ) => {
+			const isRtl = document.documentElement.dir === 'rtl';
+			if ( ( direction === 'left' ) !== isRtl ) {
+				nextImage();
+			} else {
+				prevImage();
+			}
+		} );
 
 		const imageContainerRef = useTemplateRef( 'imageContainerRef' );
 
@@ -107,6 +123,7 @@ module.exports = exports = defineComponent( {
 		// watcher must be immediate because loadId is incremented before the
 		// component tree has mounted.
 		watch( loadId, () => {
+			swipe.cancelSwipe();
 			imgHasError.value = false;
 			imgLoaded.value = placeholderDecoded();
 			delayElapsed.value = false;
@@ -147,6 +164,7 @@ module.exports = exports = defineComponent( {
 		}
 
 		return {
+			...swipe,
 			imageContainerRef,
 			image,
 			displayUrl,
