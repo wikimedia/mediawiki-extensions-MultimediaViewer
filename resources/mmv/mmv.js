@@ -261,7 +261,15 @@ class MultimediaViewer {
 	 * @private
 	 */
 	onTitleNotFound( title ) {
-		this.close();
+		if ( this.isOpen ) {
+			// close() alone only cleans up after the lightbox; when another image is
+			// open, the lightbox has to be taken off the page too (T433712). Like
+			// in MultimediaViewerBootstrap::setupRouter(), this triggers mmv-close,
+			// which calls close().
+			this.ui.unattach();
+		} else {
+			this.close();
+		}
 		notifyTitleNotFound( title );
 	}
 

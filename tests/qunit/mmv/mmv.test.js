@@ -177,6 +177,36 @@ QUnit.test( 'Viewer is closed when navigating to #foo/bar/baz (page section incl
 	bootstrap.cleanupEventHandlers();
 } );
 
+QUnit.test( 'Viewer is closed when navigating to a file that is not on the page', function ( assert ) {
+	const viewer = getMultimediaViewer();
+	const oldScrollTo = $.scrollTo;
+	this.sandbox.stub( $.fn, 'animate' ).returnsThis();
+	this.sandbox.stub( mw, 'notify' );
+	$.scrollTo = function () {
+		return { scrollTop: () => {}, on: () => {}, off: () => {} };
+	};
+	viewer.setupEventHandlers();
+	viewer.imageInfoProvider.get = () => $.Deferred().reject();
+	const image = {
+		filePageTitle: new mw.Title( 'File:Stuff.jpg' ),
+		thumbnail: new Image( 10, 10 ),
+		getUrlParam: () => null
+	};
+	viewer.initWithThumbs( [ image ] );
+	viewer.loadImage( image );
+	assert.true( viewer.ui.currentlyAttached, 'The lightbox is on the page' );
+
+	viewer.comingFromHashChange = true;
+	viewer.loadImageByTitle( new mw.Title( 'File:Not_on_this_page.jpg' ) );
+
+	assert.false( viewer.isOpen, 'The viewer was closed' );
+	assert.false( viewer.ui.currentlyAttached, 'The lightbox was taken off the page' );
+	assert.strictEqual( mw.notify.callCount, 1, 'The user was told that the file is not on the page' );
+
+	viewer.cleanupEventHandlers();
+	$.scrollTo = oldScrollTo;
+} );
+
 QUnit.test( 'document.title', function ( assert ) {
 	const viewer = getMultimediaViewer();
 	const bootstrap = new MultimediaViewerBootstrap();
