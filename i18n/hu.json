@@ -11,6 +11,13 @@
 	"multimediaviewer-desc": "A teljes képernyőre kinagyíthatóvá teszi a beágyazott képeket",
 	"multimediaviewer-carousel-label": "A(z) $1 lap képei, $2 {{PLURAL:$2|elem}}",
 	"multimediaviewer-carousel-label-article": "szócikk",
+	"multimediaviewer-carousel-dialog-close-button-label": "Bezárás",
+	"multimediaviewer-carousel-dialog-scroll-button-label": "Görgetés a képhez",
+	"multimediaviewer-carousel-dialog-view-button-label": "Részletek megtekintése",
+	"multimediaviewer-carousel-dialog-scroll-error": "Nem találtam a képet a cikkben.",
+	"multimediaviewer-carousel-hide": "Elrejtés",
+	"multimediaviewer-carousel-image-count": "$1 {{PLURAL:$1|kép}}",
+	"multimediaviewer-carousel-show": "Megjelenítés",
 	"multimediaviewer-file-page": "Ugrás a fájl saját lapjára",
 	"multimediaviewer-repository-local": "További részletek",
 	"multimediaviewer-datetime-created": "Létrehozva: $1",
@@ -108,5 +115,6 @@
 	"multimediaviewer-enable-image-carousel-pref": "Képgaléria engedélyezése a mobilwebhelyen",
 	"multimediaviewer-loading": "Képnézegető betöltése",
 	"multimediaviewer-beta-feature-name": "Képgaléria",
-	"multimediaviewer-beta-feature-description": "A cikk képeinek megjelenítése az oldal tetején mobileszközökön."
+	"multimediaviewer-beta-feature-description": "A cikk képeinek megjelenítése az oldal tetején mobileszközökön.",
+	"multimediaviewer-dialog-label": "Médiamegjelenítő"
 }
